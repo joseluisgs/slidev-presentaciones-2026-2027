@@ -8,6 +8,7 @@ Aplicaciones Web (DAW), curso **2026-2027**, IES Luis Vives.
 | UD | Título | Deck |
 |---|---|---|
 | **UD01 · Parte 1** | Introducción al desarrollo de software en servidor | [DWES/UD01-1.md](UD01-1.md) |
+| **UD01 · Parte 2** | C# y .NET avanzado: del código al servicio de producción | [DWES/UD01-2.md](UD01-2.md) |
 
 La UD01 se divide en dos partes (es como hacer dos unidades): la **parte 1**
 cubre los fundamentos web (cliente/servidor, HTTP, APIs, despliegue y
@@ -25,6 +26,12 @@ npm run build:DWES-UD01-1        # build de producción
 npm run export:DWES-UD01-1       # PDF tema claro
 npm run export:DWES-UD01-1:dark  # PDF tema oscuro
 npm run check:DWES-UD01-1        # auditoría visual
+
+npm run dev:DWES-UD01-2          # desarrollo en local
+npm run build:DWES-UD01-2        # build de producción
+npm run export:DWES-UD01-2       # PDF tema claro
+npm run export:DWES-UD01-2:dark  # PDF tema oscuro
+npm run check:DWES-UD01-2        # auditoría visual
 ```
 
 Los PDF de este módulo salen en `presentaciones/DWES/`.

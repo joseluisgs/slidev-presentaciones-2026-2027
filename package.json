@@ -49,7 +49,12 @@
     "build:DWES-UD01-1": "slidev build DWES/UD01-1.md --out dist/DWES-UD01-1",
     "export:DWES-UD01-1": "slidev export DWES/UD01-1.md --output presentaciones/DWES/UD01-1-claro.pdf",
     "export:DWES-UD01-1:dark": "slidev export DWES/UD01-1.md --dark --output presentaciones/DWES/UD01-1-oscuro.pdf",
-    "check:DWES-UD01-1": "node tools/visual-check.mjs --md DWES/UD01-1.md"
+    "check:DWES-UD01-1": "node tools/visual-check.mjs --md DWES/UD01-1.md",
+    "dev:DWES-UD01-2": "slidev DWES/UD01-2.md",
+    "build:DWES-UD01-2": "slidev build DWES/UD01-2.md --out dist/DWES-UD01-2",
+    "export:DWES-UD01-2": "slidev export DWES/UD01-2.md --output presentaciones/DWES/UD01-2-claro.pdf",
+    "export:DWES-UD01-2:dark": "slidev export DWES/UD01-2.md --dark --output presentaciones/DWES/UD01-2-oscuro.pdf",
+    "check:DWES-UD01-2": "node tools/visual-check.mjs --md DWES/UD01-2.md"
   },
   "dependencies": {
     "vue": "^3.5.13"
