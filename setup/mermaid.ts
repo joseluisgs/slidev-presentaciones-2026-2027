@@ -51,6 +51,14 @@ export default defineMermaidSetup(() => {
       // claro y blanco en oscuro. Los nodos con `style ... color:#fff`
       // llevan inline !important y siguen blancos siempre.
       nodeTextColor: 'inherit',
+      // 🔴 Mismo truco para `stateDiagram-v2`: sus etiquetas de transición
+      // (`Add()`, `SaveChanges`…) usan `transitionLabelColor`, que por defecto
+      // cae en `textColor` (fijo en #3c3c43) → texto casi negro sobre el
+      // fondo `edgeLabelBackground` (ilegible en oscuro, "negro" en claro).
+      // Con `inherit` heredan el color del tema, igual que nodeTextColor.
+      // Solo lo usa stateDiagram (grep en mermaid): cero efecto en el resto
+      // de diagramas ni en los módulos que no tengan stateDiagram.
+      transitionLabelColor: 'inherit',
       // La caja tapa la flecha con el MISMO fondo que los bloques de código
       // del tema activo (khroma solo acepta hex/rgb/hsl/named: nada de var()).
       edgeLabelBackground: bgCodigo,

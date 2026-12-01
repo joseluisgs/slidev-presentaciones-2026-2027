@@ -121,7 +121,12 @@ html.dark {
 }
 
 .slidev-layout.default > *:last-child {
-  margin-bottom: auto;
+  /* !important: Slidev pone `margin: … !important` en .slidev-code-wrapper, y
+     sin esta palabra la regla perdía → una slide que ACABABA en código quedaba
+     pegada abajo (el aire iba arriba) en vez de centrada (§5.11). Con
+     !important gana la especificidad mayor (0,3,0 > 0,1,0) y solo afecta a
+     hijos directos: los fences dentro de un .grid ni se enteran. */
+  margin-bottom: auto !important;
 }
 
 .slidev-layout h1,

@@ -32,6 +32,9 @@ presentaciones/*.pptx
 # --- Documentación interna del agente: NUNCA se sube ---
 AGENTS.md
 
+# --- Configuración del agente OpenCode: NUNCA se sube ---
+opencode.json
+
 # --- Logs ---
 *.log
 npm-debug.log*
