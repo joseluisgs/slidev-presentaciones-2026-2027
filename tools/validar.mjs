@@ -264,6 +264,42 @@ const resumen = títulos.filter((t) => /^Resumen del punto \d+/.test(t)).length
 if (arrancan === 0) fallo('estructura: ninguna slide «N · Punto de partida» (§7.2)')
 else if (resumen < arrancan) aviso(`estructura: ${arrancan} «Punto de partida» pero ${resumen} «Resumen del punto N» (§7.2)`)
 
+// numeración de puntos como el molde (PROG/UD04): la PORTADA lleva 01 (con cero),
+// pero los h2 NO: «## 1 · Punto de partida» y «Resumen del punto 1».
+const conCero = títulos.filter((t) => /^0\d+\s*·\s*Punto de partida/.test(t) || /^Resumen del punto 0\d+/.test(t))
+if (conCero.length) fallo(`estructura: ${conCero.length} h2 con cero a la izquierda (${conCero.slice(0, 3).map((t) => '«' + t + '»').join(', ')}) — el molde usa «## 1 · Punto de partida» y «Resumen del punto 1» (la portada sí lleva 01)`)
+
+// objetivos de aprendizaje (<Objetivos :items="[...]">): el componente pinta el
+// code inline de los backticks, pero NO la negrita, y una comilla doble dentro
+// del item cierra el atributo y rompe la slide.
+const textoCompleto = todo.join('\n')
+const bloquesObj = textoCompleto.match(/<Objetivos[\s\S]*?\/>/g) || []
+for (const b of bloquesObj) {
+  for (const m of b.matchAll(/'([^'\n]*)'/g)) {
+    const item = m[1]
+    const corto = item.length > 60 ? item.slice(0, 60) + '…' : item
+    if (((item.match(/`/g) || []).length) % 2) fallo(`objetivos: backtick sin cerrar en «${corto}»`)
+    if (item.includes('**')) fallo(`objetivos: la negrita no se pinta en :items («${corto}»)`)
+    if (item.includes('"')) fallo(`objetivos: comilla doble dentro del item («${corto}») rompe :items="..."`)
+  }
+}
+
+// cierre «¿Qué viene después?» (§7.5-6): cada nodo UDxx lleva su NOMBRE y el
+// ConceptCard se titula «UD0N: …» (los nombres salen del índice de UD00).
+const iQv = slides.findIndex((s) => /^## ¿Qué viene después\?/m.test(typeof s.content === 'string' ? s.content : ''))
+if (iQv >= 0) {
+  const sQv = typeof slides[iQv].content === 'string' ? slides[iQv].content : ''
+  const nodos = [...sQv.matchAll(/\["?(UD\d\d)([^\]"]*)"?\]/g)]
+  const sinNombre = nodos.filter((m) => !/<br\s*\/?>/.test(m[2])).map((m) => m[1])
+  if (sinNombre.length) fallo(`cierre: los nodos ${sinNombre.join(', ')} no llevan el nombre de la UD (UDxx<br/>Nombre, §7.5)`)
+  if (!/<ConceptCard[^>]*title="UD\d+:/.test(sQv)) fallo('cierre: el ConceptCard de «¿Qué viene después?» debe titularse «UD0N: …» (§7.5)')
+  // paleta del molde (PROG/UD04): superadas verde, siguiente naranja, después morado
+  const paleta = new Set(['#4CAF50', '#FF9800', '#9C27B0'])
+  const colores = [...sQv.matchAll(/style \w+ fill:(#[0-9a-fA-F]{6})/g)].map((m) => m[1].toUpperCase())
+  const fuera = [...new Set(colores)].filter((c) => !paleta.has(c))
+  if (fuera.length) fallo(`cierre: color fuera del molde en «¿Qué viene después?» (${fuera.join(', ')}) — superadas #4CAF50, siguiente #FF9800, después #9C27B0 (§7.5)`)
+}
+
 // ---------- 4. métricas §7.2 (solo informativo) ----------
 const met = calcularMetricas(slides)
 
