@@ -1,10 +1,15 @@
 <script setup lang="ts">
 /**
  * Lista de objetivos de aprendizaje de cada punto del tema.
+ * Los items admiten code inline con backticks: `override` → <code>override</code>.
  */
 defineProps<{
   items: string[]
 }>()
+
+/** parte un item por backticks: las posiciones impares son código */
+const partes = (texto: string) =>
+  texto.split('`').map((t, i) => ({ texto: t, code: i % 2 === 1 }))
 </script>
 
 <template>
@@ -12,7 +17,10 @@ defineProps<{
     <div class="ud-objetivos-head">🎯 Objetivos de aprendizaje</div>
     <ul class="ud-objetivos-list">
       <li v-for="(item, i) in items" :key="i" v-click>
-        {{ item }}
+        <template v-for="(p, j) in partes(item)" :key="j">
+          <code v-if="p.code">{{ p.texto }}</code>
+          <template v-else>{{ p.texto }}</template>
+        </template>
       </li>
     </ul>
   </div>

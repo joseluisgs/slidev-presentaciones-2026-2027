@@ -65,6 +65,14 @@ export default defineMermaidSetup(() => {
       secondaryColor: '#f6f6f7',
       secondaryTextColor: '#3c3c43',
       tertiaryColor: '#eef1fb',
+      // 🔴 classDiagram: sus cajas usan mainBkg como relleno y, sin fijarlo, el
+      // tema 'base' lo deriva de primaryColor (blurple) → clases rellenas de
+      // azul. mainBkg TRANSPARENTE: la caja coge el fondo de la propia slide.
+      // El texto va en currentColor: hereda el color de texto REAL del slide
+      // (oscuro en claro, claro en oscuro) sin depender de esOscuro() ni de
+      // cuándo se togglee el tema. Borde y líneas, en azul.
+      mainBkg: 'transparent',
+      classText: 'currentColor',
       lineColor: '#7289da',
       textColor: '#3c3c43',
       // 🔴 Mermaid 11 usa `look: neo` por defecto: añade drop-shadow (sombra/
