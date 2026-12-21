@@ -73,7 +73,7 @@ const url = computed(() => `https://github.com/joseluisgs/${repoName.value}`)
 .ud-repo-wrap {
   display: inline-flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: center;
   gap: 0.35em;
 }
 

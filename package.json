@@ -50,6 +50,11 @@
     "export:EDS-UD03": "slidev export EDS/UD03.md --output presentaciones/EDS/UD03-claro.pdf",
     "export:EDS-UD03:dark": "slidev export EDS/UD03.md --dark --output presentaciones/EDS/UD03-oscuro.pdf",
     "check:EDS-UD03": "node tools/visual-check.mjs --md EDS/UD03.md",
+    "dev:EDS-UD04": "slidev EDS/UD04.md",
+    "build:EDS-UD04": "slidev build EDS/UD04.md --out dist/EDS-UD04",
+    "export:EDS-UD04": "slidev export EDS/UD04.md --output presentaciones/EDS/UD04-claro.pdf",
+    "export:EDS-UD04:dark": "slidev export EDS/UD04.md --dark --output presentaciones/EDS/UD04-oscuro.pdf",
+    "check:EDS-UD04": "node tools/visual-check.mjs --md EDS/UD04.md",
     "dev:DWES-UD01-1": "slidev DWES/UD01-1.md",
     "build:DWES-UD01-1": "slidev build DWES/UD01-1.md --out dist/DWES-UD01-1",
     "export:DWES-UD01-1": "slidev export DWES/UD01-1.md --output presentaciones/DWES/UD01-1-claro.pdf",
@@ -69,7 +74,12 @@
     "build:DWES-UD03": "slidev build DWES/UD03.md --out dist/DWES-UD03",
     "export:DWES-UD03": "slidev export DWES/UD03.md --output presentaciones/DWES/UD03-claro.pdf",
     "export:DWES-UD03:dark": "slidev export DWES/UD03.md --dark --output presentaciones/DWES/UD03-oscuro.pdf",
-    "check:DWES-UD03": "node tools/visual-check.mjs --md DWES/UD03.md"
+    "check:DWES-UD03": "node tools/visual-check.mjs --md DWES/UD03.md",
+    "dev:DWES-UD04": "slidev DWES/UD04.md",
+    "build:DWES-UD04": "slidev build DWES/UD04.md --out dist/DWES-UD04",
+    "export:DWES-UD04": "slidev export DWES/UD04.md --output presentaciones/DWES/UD04-claro.pdf",
+    "export:DWES-UD04:dark": "slidev export DWES/UD04.md --dark --output presentaciones/DWES/UD04-oscuro.pdf",
+    "check:DWES-UD04": "node tools/visual-check.mjs --md DWES/UD04.md"
   },
   "dependencies": {
     "vue": "^3.5.13"
