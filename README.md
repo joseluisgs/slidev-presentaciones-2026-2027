@@ -13,17 +13,17 @@ Presentaciones para los módulos impartidos en el ciclo de Desarrollo de Aplicac
    - [UD01 · Introducción a la Programación Software](PROG/UD01.md)
    - [UD02 · Programación Estructurada y Modular](PROG/UD02.md)
    - [UD03 · Almacenamiento estático y cadenas](PROG/UD03.md)
-   - [UD04 · Programación Orientada a Objetos](PROG/UD04.md)
+   - [UD04 · Programación Orientada a Objetos](PROG/UD04.md)\n   - [UD05 · Programación Avanzada Orientada a Objetos](PROG/UD05.md)
 
 2. [EDS](EDS/) — **1DAW. Entornos de Desarrollo**
    - [UD01 · Desarrollo de Software](EDS/UD01.md)
    - [UD02 · Entornos de desarrollo](EDS/UD02.md)
-   - [UD03 · Sistema de Control de Versiones](EDS/UD03.md)
+   - [UD03 · Sistema de Control de Versiones](EDS/UD03.md)\n   - [UD04 · Diseño OO y UML: Diagrama de Clases](EDS/UD04.md)\n   - [UD05 · Diseño OO y UML: Diagramas de Comportamiento](EDS/UD05.md)
 
 3. [DWES](DWES/) — **2DAW. Desarrollo Web en Entorno Servidor**
    - [UD01 · Introducción al desarrollo de software en servidor (parte 1)](DWES/UD01-1.md)
    - [UD01 parte 2 · C# y .NET avanzado, del código al servicio de producción](DWES/UD01-2.md)
-   - [UD02 · Desarrollo de servicios web en .NET](DWES/UD02.md)
+   - [UD02 · Desarrollo de servicios web en .NET](DWES/UD02.md)\n   - [UD03 · Desarrollo de páginas web dinámicas en .NET](DWES/UD03.md)\n   - [UD04 · Desarrollo de aplicaciones web híbridas y componentes de servidor en .NET](DWES/UD04.md)
 
 **Plantilla:**
 

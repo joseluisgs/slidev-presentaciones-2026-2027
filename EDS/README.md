@@ -9,7 +9,7 @@ Web (DAW), curso **2026-2027**, IES Luis Vives.
 |---|---|---|
 | **UD01** | Desarrollo de Software | [EDS/UD01.md](UD01.md) |
 | **UD02** | Entornos de desarrollo | [EDS/UD02.md](UD02.md) |
-| **UD03** | Sistema de Control de Versiones | [EDS/UD03.md](UD03.md) |
+| **UD03** | Sistema de Control de Versiones | [EDS/UD03.md](UD03.md) |\n| **UD04** | Diseño OO y UML: Diagrama de Clases | [EDS/UD04.md](UD04.md) |\n| **UD05** | Diseño OO y UML: Diagramas de Comportamiento | [EDS/UD05.md](UD05.md) |
 
 ## Comandos
 
