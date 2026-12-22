@@ -59,6 +59,16 @@ export default defineMermaidSetup(() => {
       // Solo lo usa stateDiagram (grep en mermaid): cero efecto en el resto
       // de diagramas ni en los módulos que no tengan stateDiagram.
       transitionLabelColor: 'inherit',
+      // 🔴 `stateDiagram-v2`: el nombre del estado usa `stateLabelColor`, que por
+      // defecto cae en `primaryTextColor` (#ffffff) → texto blanco sobre caja
+      // blanca en el tema claro (medido: las etiquetas no se veían). Con
+      // `currentColor` hereda el color de texto del slide en ambos temas.
+      stateLabelColor: 'currentColor',
+      // Los fondos anidados del estado compuesto tampoco deben pintarse:
+      // la caja coge el fondo de la slide.
+      compositeBackground: 'transparent',
+      compositeTitleBackground: 'transparent',
+      altBackground: 'transparent',
       // La caja tapa la flecha con el MISMO fondo que los bloques de código
       // del tema activo (khroma solo acepta hex/rgb/hsl/named: nada de var()).
       edgeLabelBackground: bgCodigo,
@@ -87,12 +97,22 @@ export default defineMermaidSetup(() => {
       clusterBkg: 'transparent',
       clusterBorder: '#7289da',
       actorBorder: '#7289da',
-      actorBkg: '#7289da',
-      actorTextColor: '#ffffff',
-      // Neutro legible sobre fondo claro Y oscuro (el gris anterior era
-      // invisible en el tema oscuro: flechas y textos del sequenceDiagram)
-      signalColor: '#6b6b73',
-      signalTextColor: '#6b6b73',
+      // 🔴 Caja del participante («Sistema», «:ProductoRepository»…): el
+      // profesor la quiere SOLO con recuadro, sin relleno, en claro y oscuro.
+      actorBkg: 'transparent',
+      actorTextColor: 'currentColor',
+      // 🔴 `sequenceDiagram`: la pestaña de los fragmentos (`alt`, `loop`,
+      // `par`, `opt`) se pintaba con relleno. El profesor la quiere SOLO con
+      // recuadro (borde), en claro y en oscuro: fondo transparente y texto
+      // heredando el color del slide.
+      labelBoxBkgColor: '#7289da',
+      labelBoxBorderColor: '#7289da',
+      labelTextColor: '#ffffff',
+      loopTextColor: 'currentColor',
+      // Flechas del sequence: azul del módulo y texto heredando el tema
+      // (con un gris fijo los mensajes quedaban casi invisibles en oscuro).
+      signalColor: '#7289da',
+      signalTextColor: 'currentColor',
       actorLineColor: '#8b8b93',
     },
   }
